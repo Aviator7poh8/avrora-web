@@ -328,8 +328,13 @@
         <li><a href="https://www.instagram.com/avrora_design_interiery.praha/">Instagram @avrora_design_interiery.praha</a></li>
       </ul>
     </div>
-    <form id="poptavka" class="form" novalidate>
-      <p class="form-note">Vyplňte poptávku. Po odeslání se otevře váš e-mail s předvyplněnou zprávou.</p>
+    <form id="poptavka" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="1affe554-eaa5-4ab4-8464-73bf5769e024">
+      <input type="hidden" name="subject" value="Nová poptávka z webu avrora-interiery.cz">
+      <input type="hidden" name="from_name" value="AVRORA DESIGN – web">
+      <input type="hidden" name="redirect" value="https://avrora-interiery.cz/dekujeme.html">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <p class="form-note">Vyplňte poptávku. Ozvu se vám do 24 hodin v pracovní dny.</p>
       <label>Jméno<input name="jmeno" autocomplete="name" required></label>
       <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
       <label>Typ prostoru
@@ -340,6 +345,7 @@
       <label>Preferovaný termín<input name="termin" placeholder="např. listopad"></label>
       <label class="wide">Zpráva<textarea name="zprava" rows="4" placeholder="Pár vět o prostoru a o tom, co vám v něm chybí"></textarea></label>
       <p class="form-error" role="alert" hidden>Vyplňte prosím jméno a platný e-mail.</p>
+      <p class="form-note">Odesláním souhlasíte se zpracováním uvedených údajů pouze pro odpověď na vaši poptávku.</p>
       <button class="btn" type="submit">Odeslat poptávku</button>
     </form>
   </section>
@@ -359,9 +365,8 @@ document.getElementById('poptavka').addEventListener('submit', function (e) {
   var email = f.email.value.trim();
   if (!f.jmeno.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.hidden = false; return; }
   err.hidden = true;
-  var body = 'Jméno: ' + f.jmeno.value + '\nE-mail: ' + email + '\nTyp prostoru: ' + f.prostor.value +
-    '\nRozsah: ' + f.rozsah.value + '\nLokalita: ' + f.lokalita.value + '\nTermín: ' + f.termin.value + '\n\n' + f.zprava.value;
-  location.href = 'mailto:creative.info@post.cz?subject=' + encodeURIComponent('Poptávka – ' + f.prostor.value) + '&body=' + encodeURIComponent(body);
+  f.querySelector('button[type=submit]').disabled = true;
+  f.submit();   // odeslání přes Web3Forms -> přesměrování na dekujeme.html
 });
 </script>
 <script>
