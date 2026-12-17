@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Návrh interiéru Praha | Avrora Design – designérka interiérů Kateřina</title>
-<meta name="description" content="Návrhy interiérů a projekční práce v Praze a Praze-východ: studie, DSP, DPS, výkresy elektro, osvětlení a podlah, 3D vizualizace. Konzultace od 1 900 Kč.">
+<meta name="description" content="Návrh interiéru v Praze a Praze-východ s 3D vizualizací a výkresy pro řemeslníky. 15+ let praxe, konzultace od 1 900 Kč, odpověď na poptávku do 24 hodin.">
 <link rel="canonical" href="https://avrora-interiery.cz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avrora Design – návrh interiéru Praha">
@@ -17,6 +17,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* === prodejní prvky (doplněk ke style.css) === */
+.hero-points{list-style:none;padding:0;margin:1.2rem 0 1.6rem;display:grid;gap:.45rem}
+.hero-points li{padding-left:1.6rem;position:relative}
+.hero-points li::before{content:"✓";position:absolute;left:0;color:var(--olive,#6b6b3a);font-weight:500}
+.trust{max-width:var(--wrap,1180px);margin:0 auto;padding:1.4rem 5vw;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12)}
+.trust div{text-align:center}.trust strong{display:block;font-family:Gloock,Georgia,serif;font-size:1.9rem;line-height:1.1}
+.trust span{font-size:.92rem;opacity:.8}
+.offers{max-width:var(--wrap,1180px);margin:0 auto;padding:4rem 5vw}
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.6rem}
+.offer{border:1px solid rgba(0,0,0,.15);border-radius:18px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;background:rgba(255,255,255,.35)}
+.offer h3{margin:0;font-family:Gloock,Georgia,serif;font-size:1.5rem;font-weight:400}
+.offer .price{font-weight:500;font-size:1.1rem}
+.offer ul{margin:.2rem 0 1rem;padding-left:1.1rem}
+.offer .btn{margin-top:auto;text-align:center}
+.offer.hl{border:2px solid var(--ink,#1f1d1a)}
+.offer .tag{align-self:flex-start;font-size:.8rem;padding:.2rem .7rem;border-radius:99px;background:var(--ink,#1f1d1a);color:var(--paper,#f5f1e8)}
+.faq{max-width:860px;margin:0 auto;padding:4rem 5vw}
+.faq details{border-bottom:1px solid rgba(0,0,0,.15);padding:1rem 0}
+.faq summary{cursor:pointer;font-weight:500;font-size:1.08rem;list-style:none}
+.faq summary::after{content:"+";float:right}.faq details[open] summary::after{content:"–"}
+.faq p{margin:.6rem 0 0}
+.cta-band{text-align:center;padding:3.2rem 5vw;background:var(--sand,#e9e1d3)}
+.cta-band h2{margin:0 0 .6rem}.cta-band p{margin:0 0 1.4rem}
+.mbar{display:none}
+@media (max-width:860px){.trust{grid-template-columns:repeat(2,1fr)}.offers-grid{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:.5rem;padding:.6rem;background:var(--paper,#f5f1e8);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+ .mbar a{flex:1;text-align:center;padding:.8rem;border-radius:99px;font-weight:500;text-decoration:none}
+ .mbar .a1{background:var(--ink,#1f1d1a);color:var(--paper,#f5f1e8)}.mbar .a2{border:1px solid var(--ink,#1f1d1a);color:var(--ink,#1f1d1a)}
+ body{padding-bottom:70px}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +57,7 @@
   "url": "https://avrora-interiery.cz/",
   "image": "https://avrora-interiery.cz/img/og.jpg",
   "logo": "https://avrora-interiery.cz/img/logo.png",
-  "email": "creative.info@post.cz",
+  "email": "avroramiluje@gmail.com",
   "telephone": "+420777533487",
   "founder": {"@type": "Person", "name": "Kateřina Anakina"},
   "areaServed": [{"@type": "City", "name": "Praha"}, {"@type": "AdministrativeArea", "name": "Praha-východ"}, {"@type": "Country", "name": "Česko"}],
@@ -50,7 +81,7 @@
     <a href="#checklist">Checklist</a>
     <a href="#cenik">Ceník</a>
     <a href="#prirucky">Příručky</a>
-    <a href="#kontakt" class="nav-cta">Začít projekt</a>
+    <a href="#kontakt" class="nav-cta">Nezávazná poptávka</a>
   </nav>
 </header>
 
@@ -60,15 +91,52 @@
       <h1><span class="h1-small">Návrh interiéru Praha a Praha-východ</span>
         <span class="h1-big">Váš domov<br>může více.</span></h1>
       <p class="lead">Interiéry s charakterem. Promyšlené do detailu, navržené pro váš každodenní život.</p>
+      <ul class="hero-points">
+        <li>Uvidíte interiér ve 3D dřív, než se začne stavět</li>
+        <li>Přesné výkresy pro řemeslníky a truhláře – méně chyb a vícenákladů</li>
+        <li>Konzultace od 1 900 Kč, při objednání projektu do 30 dnů ji odečtu</li>
+      </ul>
       <div class="actions">
-        <a class="btn" href="#kontakt">Začít projekt</a>
-        <a class="link" href="tel:+420777533487">+420 777 533 487</a>
+        <a class="btn" href="#kontakt">Nezávazná poptávka</a>
+        <a class="link" href="tel:+420777533487">Zavolat +420 777 533 487</a>
       </div>
     </div>
     <figure class="hero-img arch">
       <img src="img/kuchyn-1400.jpg" srcset="img/kuchyn-800.jpg 800w, img/kuchyn-1400.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" alt="Světlá kuchyň s kamenným ostrůvkem, prosklenou vinotékou a výhledem na Pražský hrad" width="1400" height="1750" fetchpriority="high">
       <figcaption>Kuchyň s ostrůvkem a vinotékou · vizualizace návrhu</figcaption>
     </figure>
+  </section>
+
+  <div class="trust" aria-label="Proč se mnou">
+    <div><strong>15+ let</strong><span>praxe v designu interiérů</span></div>
+    <div><strong>3D</strong><span>vizualizace před realizací</span></div>
+    <div><strong>do 24 h</strong><span>odpověď na poptávku</span></div>
+    <div><strong>CZ · RU</strong><span>konzultace česky i rusky</span></div>
+  </div>
+
+  <section id="nabidka" class="offers" aria-labelledby="nabidka-h">
+    <h2 id="nabidka-h">Jak vám mohu pomoci</h2>
+    <div class="offers-grid">
+      <article class="offer">
+        <h3>Konzultace</h3>
+        <p class="price">od 1 900 Kč / 60 min</p>
+        <ul><li>online, ve studiu nebo u vás v Praze</li><li>odhalíme chyby, které stojí peníze</li><li>odnesete si jasný plán dalších kroků</li></ul>
+        <a class="btn" href="#kontakt" data-rozsah="Konzultace">Objednat konzultaci</a>
+      </article>
+      <article class="offer hl">
+        <span class="tag">Doporučuji</span>
+        <h3>Návrh interiéru</h3>
+        <p class="price">cena podle rozsahu</p>
+        <ul><li>dispozice, materiály, světlo a nábytek</li><li>3D vizualizace všech místností</li><li>výkresy pro řemeslníky a truhláře</li></ul>
+        <a class="btn" href="#kontakt" data-rozsah="Návrh interiéru">Chci návrh interiéru</a>
+      </article>
+      <article class="offer">
+        <h3>Projekce a rekonstrukce</h3>
+        <p class="price">cena podle rozsahu</p>
+        <ul><li>studie, DSP a DPS</li><li>elektro, osvětlení, podlahy, detaily</li><li>koordinace řemeslníků a autorský dozor</li></ul>
+        <a class="btn" href="#kontakt" data-rozsah="Kompletní projekt s koordinací">Poptat projekt</a>
+      </article>
+    </div>
   </section>
 
   <section class="about" aria-labelledby="omne-h">
@@ -174,7 +242,7 @@
       <p class="check-count" aria-live="polite"><span id="hotovo">0</span> z <span id="celkem">0</span> hotovo</p>
       <div class="check-actions">
         <button type="button" class="btn" onclick="window.print()">Vytisknout checklist</button>
-        <a class="link" href="mailto:creative.info@post.cz?subject=DOMOV%20%E2%80%93%20checklist">Pošlete mi slovo DOMOV a projdeme ho spolu</a>
+        <a class="link" href="mailto:avroramiluje@gmail.com?subject=DOMOV%20%E2%80%93%20checklist">Pošlete mi slovo DOMOV a projdeme ho spolu</a>
       </div>
     </div>
     <div class="check-groups">
@@ -312,18 +380,34 @@
     <h2 id="prirucky-h">Příručky</h2>
     <p class="guides-intro">Praktické podklady pro české i rusky mluvící klienty. U každé příručky najdete jazyk a rozsah, abyste si vybrali vhodnou nabídku.</p>
     <div class="guide-list">
-      <article><h3>Řízení rekonstrukce a design interiéru</h3><p>Český tematický doplněk k přípravě projektu, řízení rekonstrukce a návrhu interiéru.</p><p class="meta">čeština · PDF · cena na vyžádání</p><a href="mailto:creative.info@post.cz?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20%C5%98%C3%ADzen%C3%AD%20rekonstrukce">Mám zájem</a></article>
-      <article><h3>Projekt bez mezer</h3><p>Kontrolní seznam pro designéry před předáním projektu na stavbu.</p><p class="meta">ruština · 299 Kč</p><a href="mailto:creative.info@post.cz?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Projekt%20bez%20mezer">Mám zájem</a></article>
-      <article><h3>Rekonstrukce v Praze bez nervů</h3><p>Průvodce rekonstrukcí bytu v Praze pro rusky mluvící klienty.</p><p class="meta">ruština · 890 Kč</p><a href="mailto:creative.info@post.cz?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Rekonstrukce%20v%20Praze%20bez%20nerv%C5%AF">Mám zájem</a></article>
-      <article><h3>Složité detaily</h3><p>Připravovaná příručka s 10 řešeními složitých detailů a výkresy.</p><p class="meta">připravuji · plánovaná cena 590 Kč</p><a href="mailto:creative.info@post.cz?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Slo%C5%BEit%C3%A9%20detaily">Dejte mi vědět, až vyjde</a></article>
+      <article><h3>Řízení rekonstrukce a design interiéru</h3><p>Český tematický doplněk k přípravě projektu, řízení rekonstrukce a návrhu interiéru.</p><p class="meta">čeština · PDF · cena na vyžádání</p><a href="mailto:avroramiluje@gmail.com?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20%C5%98%C3%ADzen%C3%AD%20rekonstrukce">Mám zájem</a></article>
+      <article><h3>Projekt bez mezer</h3><p>Kontrolní seznam pro designéry před předáním projektu na stavbu.</p><p class="meta">ruština · 299 Kč</p><a href="mailto:avroramiluje@gmail.com?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Projekt%20bez%20mezer">Mám zájem</a></article>
+      <article><h3>Rekonstrukce v Praze bez nervů</h3><p>Průvodce rekonstrukcí bytu v Praze pro rusky mluvící klienty.</p><p class="meta">ruština · 890 Kč</p><a href="mailto:avroramiluje@gmail.com?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Rekonstrukce%20v%20Praze%20bez%20nerv%C5%AF">Mám zájem</a></article>
+      <article><h3>Složité detaily</h3><p>Připravovaná příručka s 10 řešeními složitých detailů a výkresy.</p><p class="meta">připravuji · plánovaná cena 590 Kč</p><a href="mailto:avroramiluje@gmail.com?subject=P%C5%99%C3%ADru%C4%8Dka%3A%20Slo%C5%BEit%C3%A9%20detaily">Dejte mi vědět, až vyjde</a></article>
     </div>
+  </section>
+
+  <section id="otazky" class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Časté otázky</h2>
+    <details><summary>Kolik stojí návrh interiéru?</summary><p>Cena závisí na rozsahu – velikosti prostoru a tom, zda potřebujete jen koncept, 3D vizualizace, nebo i výkresy pro realizaci. Po krátké poptávce vám pošlu nabídku na míru. Konzultace začínají na 1 900 Kč a při objednání celého projektu do 30 dnů cenu konzultace ve studiu nebo na místě odečtu.</p></details>
+    <details><summary>Pracujete i mimo Prahu?</summary><p>Ano. Hlavně Praha a Praha-východ, online konzultace kdekoliv. Doprava mimo Prahu je 10 Kč/km.</p></details>
+    <details><summary>Uvidím návrh předem?</summary><p>Ano. Ke každému návrhu připravuji 3D vizualizace, takže materiály, barvy a světlo posoudíte dřív, než se začne stavět.</p></details>
+    <details><summary>Připravíte i dokumentaci pro stavební úřad?</summary><p>Ano – studii, dokumentaci pro povolení stavby (DSP) i pro provádění (DPS). Části vyžadující autorizaci zpracovávám ve spolupráci s autorizovaným projektantem.</p></details>
+    <details><summary>Pomůžete i s rekonstrukcí?</summary><p>Ano. Podle dohody koordinuji řemeslníky, truhláře a dodavatele, chodím na kontrolní dny a vykonávám autorský dozor.</p></details>
+    <details><summary>Mluvíte rusky?</summary><p>Ano, konzultace vedu česky i rusky.</p></details>
+  </section>
+
+  <section class="cta-band">
+    <h2>Začněme vaším prostorem</h2>
+    <p>Napište pár vět o bytě nebo domě. Ozvu se do 24 hodin v pracovní dny.</p>
+    <a class="btn" href="#kontakt">Nezávazná poptávka</a>
   </section>
 
   <section id="kontakt" class="contact" aria-labelledby="kontakt-h">
     <div class="contact-text">
       <h2 id="kontakt-h">Promyšlený interiér začíná rozhovorem.</h2>
       <ul>
-        <li><a href="mailto:creative.info@post.cz">creative.info@post.cz</a></li>
+        <li><a href="mailto:avroramiluje@gmail.com">avroramiluje@gmail.com</a></li>
         <li><a href="tel:+420777533487">+420 777 533 487</a></li>
         <li><a href="https://www.instagram.com/avrora_design_interiery.praha/">Instagram @avrora_design_interiery.praha</a></li>
       </ul>
@@ -358,6 +442,11 @@
   <p>© 2026 Avrora Design</p>
 </footer>
 
+<nav class="mbar" aria-label="Rychlý kontakt">
+  <a class="a2" href="tel:+420777533487">Zavolat</a>
+  <a class="a1" href="#kontakt">Poptávka</a>
+</nav>
+
 <script>
 document.getElementById('poptavka').addEventListener('submit', function (e) {
   e.preventDefault();
@@ -367,6 +456,14 @@ document.getElementById('poptavka').addEventListener('submit', function (e) {
   err.hidden = true;
   f.querySelector('button[type=submit]').disabled = true;
   f.submit();   // odeslání přes Web3Forms -> přesměrování na dekujeme.html
+});
+</script>
+<script>
+document.querySelectorAll('[data-rozsah]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var s = document.querySelector('#poptavka select[name=rozsah]');
+    if (s) s.value = a.getAttribute('data-rozsah');
+  });
 });
 </script>
 <script>
