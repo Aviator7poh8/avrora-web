@@ -1,17 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Děkujeme – AVRORA DESIGN</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<!-- Měření: Google (Consent Mode v2) + Meta pixel až po souhlasu -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){var c=null;try{c=localStorage.getItem('avrora_consent');}catch(e){}
+window.avroraConsent=c;
+if(c==='all'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}})();
+gtag('js',new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MGQVWQ27"></script>
+<style>
+.ck{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:100;max-width:560px;margin:0 auto;background:var(--paper,#f5f1e8);color:var(--ink,#1f1d1a);border:1px solid rgba(0,0,0,.15);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:1.1rem 1.2rem;font-size:.95rem}
+.ck p{margin:0 0 .9rem}.ck .ck-b{display:flex;gap:.5rem;flex-wrap:wrap}
+.ck button{flex:1;min-width:140px;padding:.7rem 1rem;border-radius:99px;font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--ink,#1f1d1a)}
+.ck .ck-y{background:var(--ink,#1f1d1a);color:var(--paper,#f5f1e8)}.ck .ck-n{background:transparent;color:var(--ink,#1f1d1a)}
+.ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:860px){.ck{bottom:80px}}
+</style>
+<style>
+.dk{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 5vw;gap:1rem}
+.dk h1{font-family:Gloock,Georgia,serif;font-weight:400;margin:0}
+.dk .tel{font-size:1.3rem;font-weight:500}
+.dk nav{display:flex;gap:1.4rem;margin-top:1rem}
+</style>
 </head>
-<body style="text-align:center;padding:80px 20px">
+<body>
+<main class="dk">
+  <img src="img/logo.png" alt="Avrora Design" width="96" height="84">
   <h1>Děkujeme za poptávku</h1>
-  <p>Ozvu se vám do 24 hodin v pracovní dny.<br>
-     Spěcháte? Volejte <a href="tel:+420777533487">+420 777 533 487</a>.</p>
-  <p><a href="https://avrora-interiery.cz/">Zpět na web</a> ·
-     <a href="https://www.instagram.com/avrora_design_interiery.praha/">Instagram</a></p>
+  <p>Ozvu se vám do 24 hodin v pracovní dny.<br>Pokud spěcháte, zavolejte mi:</p>
+  <p><a class="tel" href="tel:+420777533487">+420 777 533 487</a></p>
+  <nav><a href="https://avrora-interiery.cz/">Zpět na web</a><a href="https://www.instagram.com/avrora_design_interiery.praha/">Instagram</a><button type="button" class="ck-link" data-ck-open>Nastavení cookies</button></nav>
+</main>
+<script>window.avroraLead=true; gtag('event','generate_lead',{currency:'CZK',value:0});</script>
+<div class="ck" id="ck" role="dialog" aria-label="Souhlas s cookies" hidden>
+  <p>Web používá cookies Google a Meta k měření návštěvnosti a k vyhodnocení reklamy. Spustí se jen s vaším souhlasem. Volbu můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce.</p>
+  <div class="ck-b"><button class="ck-n" type="button" data-ck="none">Jen nezbytné</button><button class="ck-y" type="button" data-ck="all">Přijmout vše</button></div>
+</div>
+<script>
+(function(){
+  var PIXEL='2615670198845795', loaded=false;
+  function pixel(){ if(loaded) return; loaded=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',PIXEL); fbq('track','PageView'); if(window.avroraLead) fbq('track','Lead');
+  }
+  var box=document.getElementById('ck');
+  function set(v){ try{localStorage.setItem('avrora_consent',v);}catch(e){}
+    if(v==='all'){ gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}); pixel(); }
+    else { gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}); }
+    box.hidden=true; }
+  box.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck'); if(v) set(v);});
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-ck-open]')){ e.preventDefault(); box.hidden=false; }});
+  if(window.avroraConsent==='all') pixel(); else if(window.avroraConsent!=='none') box.hidden=false;
+})();
+</script>
 </body>
 </html>
